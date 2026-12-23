@@ -5,10 +5,10 @@ var PV=/[?&]np23=1/.test(location.search);try{if(PV)localStorage.setItem('np23pv
 if(Date.now()<T&&!PV)return;
 if(location.pathname.replace(/\/+$/,'')!=='/shop_view')return;
 var m=location.search.match(/[?&]idx=(\d+)/),IDX=m?m[1]:'';
-if(IDX!=='5'&&IDX!=='25')return;
+if(!/^(5|25|10|1[3-9]|2[01])$/.test(IDX))return;
 var OLD=IDX==='5'?'n11':'n25';
 function dark(){var h=document.documentElement;if(h.classList.contains('aw26g')||!h.classList.contains('aw26ok')){h.classList.remove('aw26g');h.classList.add('aw26','aw26ok')}}
-{dark();var dn=0,di=setInterval(function(){dark();if(++dn>40)clearInterval(di)},250)}
+if(IDX==='5'||IDX==='25'){dark();var dn=0,di=setInterval(function(){dark();if(++dn>40)clearInterval(di)},250)}
 var CSS="";
 var HTML="";
 /* 2027-01-01 0시부터 2차 할인 얼리버드(1/15까지 189,000원). 미리보기 ?np0101=1 */
@@ -63,7 +63,7 @@ function motion(sr){
  R.concat(M,C,OF).forEach(function(e){io.observe(e)});
  setTimeout(function(){R.concat(M).forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('on')})},2500);
 }
-window.__NP={full:full,set:set,rv:rv,kk:kk,ik:ik};function mount(){return true;
+window.__NP={full:full,set:set,rv:rv,kk:kk,ik:ik,pay:pay};function mount(){return true;
  if(!q('link[href*="pretendard"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';document.head.appendChild(l)}
  var st=document.createElement('style');st.textContent='#n11,#n25,.n-bar,#v27,.bd26bar,#b97,.b97,#sp26ab,.cart_btn.sp26cb{display:none!important}.npk>*:not(.npk):not(#np23):not(#n11):not(#n25){height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}#kk99{bottom:calc(118px + env(safe-area-inset-bottom))!important}';document.head.appendChild(st);
  var h=document.createElement('div');h.id='np23';old.parentNode.insertBefore(h,old);(function(){var e=h.parentNode,k=0;while(e&&e!==document.body&&k++<12){e.classList.add('npk');if(e.id==='prod_detail')break;e=e.parentNode}if(!e||e.id!=='prod_detail')[].forEach.call(document.querySelectorAll('.npk'),function(x){if(x!==h.parentNode)x.classList.remove('npk')})})();document.documentElement.classList.remove('np0');
@@ -89,6 +89,7 @@ window.__NP={full:full,set:set,rv:rv,kk:kk,ik:ik};function mount(){return true;
  return true;
 }
 var n=0;(function go(){if(mount())return;if(++n<80)setTimeout(go,150)})();
+if(IDX!=='5'&&IDX!=='25')return;
 /* 구매 팝업(.ad97)·모바일 메뉴 가격/구성 패치 */
 var MAP=[['149,000원','179,000원'],['355,000원','689,000원'],['227,000원','429,000원'],['58%','74%'],['70%','77%']];MAP.forEach(function(r){r[1]=PX(r[1])});
 var WC=window.WeakMap?new WeakMap():null;function setT(el,v){if(!el||el.textContent===v)return;var c=WC?(WC.get(el)||0):0;if(c>6)return;if(WC)WC.set(el,c+1);el.textContent=v}
